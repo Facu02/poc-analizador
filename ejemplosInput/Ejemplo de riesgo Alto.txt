@@ -1,0 +1,37 @@
+Sistema de Gestión de Proveedores (SGP) — Entorno Crítico
+
+Aplicación interna para gestión de proveedores con acceso a datos financieros.
+
+Arquitectura:
+Frontend: React
+Backend: Microservicios Java en Kubernetes
+Base de datos: PostgreSQL
+Autenticación: SSO sin MFA
+Autorización: RBAC sin revisiones periódicas
+
+Credenciales:
+APIs bancarias y SAP almacenadas en texto plano en PostgreSQL
+Sin rotación automática
+
+Logging:
+CloudWatch Logs sin monitoreo activo ni SIEM
+
+Usuarios:
+150 usuarios
+20 Admins
+60 Approvers
+
+Controles:
+Sesiones de 8 horas sin invalidación
+Sin MDM
+Sin DLP
+Exportaciones ilimitadas
+
+Datos:
+CBU, cuentas bancarias, contratos, historial financiero completo
+
+Incidentes recientes:
+Un usuario exportó 10,000 registros de proveedores sin alerta
+Dos empleados desvinculados mantuvieron acceso por más de 10 días
+Intentos de acceso desde IPs extranjeras sin alertas internas
+No existe visibilidad sobre uso de APIs ni accesos a datos

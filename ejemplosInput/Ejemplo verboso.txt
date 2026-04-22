@@ -1,0 +1,83 @@
+Sistema de Gestión de Proveedores (SGP) — Entorno Híbrido con Controles Parciales
+
+Aplicación interna utilizada por equipos de Compras, Finanzas y Compliance para gestionar proveedores, contratos y pagos.
+
+Arquitectura:
+Frontend: React SPA desplegada en CDN interno
+Backend: Microservicios Java (Spring Boot) en Kubernetes (EKS)
+Base de datos: PostgreSQL (RDS) con replicación multi-AZ
+Almacenamiento: S3 con versionado habilitado
+Colas: SQS para procesamiento asíncrono
+
+Autenticación:
+SSO corporativo via SAML 2.0 integrado con Active Directory
+MFA habilitado solo para accesos externos (VPN), no requerido dentro de red corporativa
+
+Autorización:
+RBAC con 4 roles principales (Viewer, Requestor, Approver, Admin)
+Existe separación de ambientes (dev / staging / prod)
+No existe revisión automática de privilegios, pero se realizan auditorías manuales cada 12 meses
+
+Credenciales:
+Uso mixto:
+- AWS Secrets Manager para nuevos servicios
+- Credenciales legacy (APIs bancarias y ERP SAP) almacenadas en PostgreSQL con cifrado simétrico (clave compartida en config)
+- No existe rotación automática para credenciales legacy
+
+Logging y monitoreo:
+CloudWatch Logs habilitado
+Se exportan logs a un bucket S3 para análisis offline
+Existe SIEM corporativo pero esta aplicación no está completamente integrada (solo logs de autenticación)
+No hay monitoreo activo de eventos de negocio (ej: exportaciones, consultas masivas)
+
+Usuarios:
+200 usuarios activos
+25 usuarios con rol Admin
+70 usuarios con rol Approver
+Acceso permitido desde red corporativa o VPN
+No se requiere MDM para dispositivos internos
+
+Sesiones:
+Duración de 8 horas
+Invalidación en logout manual, pero no al cerrar navegador
+Persistencia de sesión entre reconexiones VPN
+
+Datos sensibles:
+Datos bancarios (CBU, SWIFT)
+Información fiscal (CUIT, contratos)
+Historial financiero de 7 años
+Documentación almacenada en S3 con cifrado server-side (SSE-S3)
+
+Integraciones externas:
+ERP SAP via REST API con autenticación básica (usuario/contraseña)
+AFIP via webhooks
+APIs bancarias sin IP allowlist (validación basada solo en credenciales)
+SendGrid para notificaciones
+
+Controles existentes:
+Rate limiting en APIs internas
+Auditoría de cambios de configuración
+Versionado en S3
+Backups diarios de base de datos
+
+Limitaciones:
+No existe DLP
+No hay monitoreo de exportaciones
+No hay correlación entre logs de aplicación y logs de infraestructura
+No hay visibilidad sobre uso de APIs externas
+
+Eventos recientes:
+- Un usuario generó múltiples exportaciones de datos (aprox. 3,500 registros cada una) en un período de 2 horas, sin alertas
+- Se detectaron accesos simultáneos desde dos ubicaciones geográficas distintas para el mismo usuario (posible uso compartido de credenciales)
+- Un empleado desvinculado mantuvo acceso durante 5 días antes de ser removido
+- Se identificó una credencial de API expuesta en un repositorio interno, rotada manualmente luego de 10 días
+- Se registraron picos inusuales en llamadas a APIs externas, pero no se investigaron por falta de alertas
+
+Contexto organizacional:
+La empresa está en proceso de migración hacia mejores prácticas de seguridad, con iniciativas en curso para:
+- Implementar Zero Trust
+- Migrar todas las credenciales a Secrets Manager
+- Integrar completamente con SIEM
+- Implementar revisión automática de accesos
+
+Actualmente, estas iniciativas están en progreso pero no finalizadas.

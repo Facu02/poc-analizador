@@ -1,0 +1,29 @@
+Sistema de Gestión de Proveedores (SGP) — Entorno Controlado
+
+Aplicación interna para gestión de proveedores utilizada por equipos de Finanzas.
+
+Arquitectura:
+Frontend: React SPA
+Backend: Microservicios en Java desplegados en Kubernetes (EKS)
+Base de datos: PostgreSQL (RDS)
+Autenticación: SSO con SAML + MFA obligatorio
+Autorización: RBAC con revisión trimestral automática
+Credenciales: Almacenadas en AWS Secrets Manager con rotación automática cada 30 días
+Logging: CloudWatch integrado con SIEM (Splunk) con monitoreo activo 24/7
+Datos sensibles: Encriptados en tránsito y en reposo (KMS)
+
+Usuarios:
+80 usuarios totales
+5 usuarios con rol Admin
+20 usuarios con rol Approver
+Acceso solo desde dispositivos gestionados (MDM obligatorio)
+
+Controles adicionales:
+Sesiones de 1 hora con invalidación en logout
+DLP implementado en endpoints y exportaciones
+Rate limiting en APIs externas
+Revisión automática de accesos al terminar empleados
+
+Incidentes recientes:
+No se registraron incidentes de seguridad en los últimos 12 meses
+Todos los accesos anómalos generan alertas automáticas y fueron investigados

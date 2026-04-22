@@ -1,0 +1,35 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env
+    environment:
+      LOG_DIR: /app/logs/sessions
+      FRONTEND_ORIGIN: http://localhost:5173,http://127.0.0.1:5173
+      RAG_PERSIST_DIR: /app/data/rag/chroma
+      RAG_CACHE_DIR: /app/data/rag/cache
+      MITRE_MCP_DATA_DIR: /app/data/mitre
+    volumes:
+      - datasec-logs:/app/logs
+      - datasec-rag:/app/data/rag
+      - datasec-mitre:/app/data/mitre
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: http://localhost:8000
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  datasec-logs:
+  datasec-rag:
+  datasec-mitre:

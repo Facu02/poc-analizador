@@ -1,0 +1,31 @@
+Sistema de Gestión de Proveedores (SGP) — Entorno Intermedio
+
+Aplicación interna utilizada por equipos de Compras y Finanzas.
+
+Arquitectura:
+Frontend: React
+Backend: APIs REST en Kubernetes
+Base de datos: PostgreSQL
+Autenticación: SSO con SAML (MFA solo para Admins)
+Autorización: RBAC sin revisión periódica automatizada
+Credenciales: Algunas en Secrets Manager, otras en variables de entorno
+Logging: CloudWatch Logs sin SIEM, revisado manualmente
+
+Usuarios:
+120 usuarios
+10 Admins
+40 Approvers
+
+Controles:
+Sesiones de 6 horas
+Sin invalidación al cerrar navegador
+Sin MDM obligatorio
+Exportaciones permitidas sin restricciones
+
+Datos:
+Datos fiscales y bancarios de proveedores
+
+Incidentes recientes:
+Un usuario realizó exportación de 2,000 registros sin alerta
+Se detectaron intentos de login fallidos desde IPs externas
+No existe monitoreo automatizado de accesos
