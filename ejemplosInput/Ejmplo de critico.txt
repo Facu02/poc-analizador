@@ -1,0 +1,65 @@
+Sistema de Gestión de Proveedores (SGP) — Incidente Activo de Seguridad
+
+Aplicación interna utilizada por Finanzas y Compras para gestionar proveedores, pagos y contratos.
+
+Arquitectura:
+Frontend: React SPA
+Backend: Microservicios Java en Kubernetes (EKS)
+Base de datos: PostgreSQL (RDS)
+Almacenamiento: S3 (sin cifrado client-side)
+Logging: CloudWatch Logs (sin SIEM, sin monitoreo activo)
+
+Autenticación:
+SSO con SAML
+NO hay MFA
+
+Autorización:
+RBAC (Viewer, Requestor, Approver, Admin)
+Sin revisiones periódicas de acceso
+
+Credenciales:
+APIs bancarias, SAP y AFIP almacenadas en texto plano en PostgreSQL
+Sin rotación automática
+Sin uso de Secrets Manager
+
+Usuarios:
+180 usuarios activos
+30 Admins
+80 Approvers
+
+Controles:
+Sesiones de 12 horas
+No se invalidan al cerrar sesión ni al desconectarse de la VPN
+Sin MDM
+Sin DLP
+Exportaciones ilimitadas sin auditoría
+
+Datos:
+CBU, cuentas SWIFT, contratos, historial financiero completo de 10 años
+
+Integraciones:
+APIs bancarias sin IP allowlist
+ERP SAP con autenticación básica
+Webhooks AFIP sin validación estricta
+
+Eventos recientes (últimos 7 días):
+
+- Se detectó exportación de más de 50,000 registros de proveedores en múltiples archivos CSV
+- Se identificaron conexiones desde IPs en Rusia y Europa del Este con credenciales válidas
+- Se observaron sesiones simultáneas del mismo usuario en Argentina y Europa
+- Un usuario con rol Approver aprobó pagos por montos inusuales (>USD 1M) fuera de horario laboral
+- Credenciales de API bancaria fueron utilizadas desde una IP no registrada en el backend
+- Se detectaron llamadas masivas a APIs externas (10x el volumen normal)
+- Un empleado desvinculado hace 3 semanas accedió nuevamente al sistema y descargó información
+- Se encontraron logs parcialmente eliminados en CloudWatch durante ventanas específicas
+- Se sospecha exfiltración de datos hacia servicios externos (no confirmada)
+
+Estado actual:
+No hay alertas automáticas configuradas
+El equipo de seguridad no fue notificado automáticamente de estos eventos
+No existe proceso de respuesta a incidentes activo
+
+Contexto:
+La organización no cuenta con capacidades de detección en tiempo real
+No hay correlación de eventos ni monitoreo centralizado
+No se han tomado acciones de contención aún

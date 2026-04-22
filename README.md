@@ -465,9 +465,12 @@ La carpeta `ejemplosInput/` contiene inputs de prueba listos para pegar en la UI
 - `Ejemplo de riesgo Alto.txt`
 - `Ejemplo de riesgo medio.txt`
 - `Ejemplo de riesgo bajo.txt`
-- `input de uso cotidiano.txt`
+- `Ejmplo de critico.txt`
+- `Ejemplo verboso.txt`
 
 Son descripciones de ecosistema pensadas para ejercitar el modo texto del `Analyzer`. Para probar el modo datos se puede subir cualquier `csv`, `json`, `jsonl` o `log`.
+
+Los **casos intermedios** (riesgo medio, mezcla de señales o escenarios ambiguos) le cuestan un poco más al pipeline: el LLM tarda más en cerrar hallazgos, prioridades y mapeo MITRE, y la salida puede variar más entre corridas que en escenarios claramente altos o bajos.
 
 ## Manejo de errores y validacion entre agentes
 
@@ -490,6 +493,7 @@ Este apartado documenta los gaps reales de la POC. Son conscientes y asumidos; n
 - **Sin streaming al frontend**. La UI no muestra progreso incremental; una vez enviado el request, el usuario ve un spinner hasta que llega el HTML final.
 - **Scoring polarizado**. El `risk_score_base` combina heuristicas programaticas + interpretacion del LLM y tiende a saturar en `0.0` o `100`. Un modelo de calibracion dedicado (regresion isotonica sobre historico, o un juez LLM chico sobre los hallazgos) mejoraria la dispersion, pero el ROI no justifica meterlo en una POC; queda documentado como mejora futura.
 - **Clasificacion en 3 niveles (Alto/Medio/Bajo) se apoya en el LLM**. No hay un modelo de scoring independiente que valide la decision del clasificador; se confia en la salida estructurada del modelo mas las heuristicas base.
+- **Casos de riesgo intermedio**. Cuando el escenario no es claramente alto o bajo, el analisis y la clasificacion suelen exigir mas razonamiento (y a veces mas uso de tools o spans mas largos), asi que **cuestan algo mas en tiempo y en consistencia** entre corridas que los extremos.
 - **DBIR solo vive en memoria durante la corrida**. Los fragmentos recuperados por `search_dbir` se propagan en RAM al `Reporting` pero no se persisten por separado; si se llama standalone a `/analyze/report`, no hay contexto DBIR.
 - **MITRE MCP es dependencia dura** del paso 2; sin el no hay clasificacion.
 - **Procesamiento en memoria**. El archivo subido no se stremea ni se procesa en chunks; inputs muy grandes pueden inflar memoria y tiempo de parseo.

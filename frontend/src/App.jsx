@@ -159,48 +159,25 @@ export default function App() {
         </div>
 
         <div className="stack">
-          {pipeline && !classifierPipelineHasNothingToShow(pipeline) ? (
+          {pipeline?.reporting_output ? (
             <section className="card">
               <div className="panel-header">
-                <h2>Respuesta (Pipeline)</h2>
-                <span>
-                  {pipeline.input_type || response?.input_type || "sin datos"}
-                  {pipeline.mitre_connection ? ` · MCP: ${pipeline.mitre_connection}` : ""}
-                </span>
+                <h2>Informe final (HTML)</h2>
+                <span>{pipeline.reporting_output.report_format}</span>
               </div>
-              <div className="usage-strip">
-                <span>
-                  Hallazgos clasificados: {pipeline.classifier_output?.classified_findings?.length ?? 0}
-                </span>
-                <span>
-                  Detectores top: {pipeline.classifier_output?.top_recommended_detector_ids?.length ?? 0}
-                </span>
-                <span>
-                  Fuente MITRE (servidor): <strong>{pipeline.mitre_connection}</strong>
-                </span>
-                <span>
-                  Fuente MITRE (output): {pipeline.classifier_output?.mitre_source ?? "—"}
-                </span>
+              <div className="report-actions">
+                <button className="secondary-button" onClick={openReportInNewTab}>
+                  Abrir en pestaña nueva
+                </button>
+                <button className="secondary-button" onClick={downloadReport}>
+                  Guardar HTML
+                </button>
               </div>
-              <div className="response-panel markdown-body">
-                <MarkdownAnswer
-                  key={pipeline.session_id ?? response?.session_id ?? "idle"}
-                  source={pipeline.classifier_answer?.raw_text}
-                  emptyFallback="La respuesta del clasificador aparecera aqui."
-                />
-              </div>
-              <div className="usage-strip">
-                <span>
-                  Tokens (Strands): analyzer {pipeline.analyzer_usage?.total_tokens ?? "—"} · classifier{" "}
-                  {pipeline.classifier_usage?.total_tokens ?? "—"}
-                  {pipeline.reporting_usage != null
-                    ? ` · reporting ${pipeline.reporting_usage?.total_tokens ?? "—"}`
-                    : ""}
-                </span>
-                <span>
-                  Llamadas a tools (analyzer): {pipeline.analyzer_usage?.tool_calls_count ?? 0}
-                </span>
-              </div>
+              <iframe
+                title={pipeline.reporting_output.report_title || "Informe de seguridad"}
+                srcDoc={reportHtml}
+                className="report-frame"
+              />
             </section>
           ) : null}
 
@@ -343,33 +320,45 @@ export default function App() {
             </section>
           ) : null}
 
-          {pipeline?.reporting_output ? (
+          {pipeline && !classifierPipelineHasNothingToShow(pipeline) ? (
             <section className="card">
               <div className="panel-header">
-                <h2>Informe final (HTML)</h2>
-                <span>{pipeline.reporting_output.report_format}</span>
-              </div>
-              <div className="report-actions">
-                <button className="secondary-button" onClick={openReportInNewTab}>
-                  Abrir en pestaña nueva
-                </button>
-                <button className="secondary-button" onClick={downloadReport}>
-                  Guardar HTML
-                </button>
+                <h2>Respuesta (Pipeline)</h2>
+                <span>
+                  {pipeline.input_type || response?.input_type || "sin datos"}
+                  {pipeline.mitre_connection ? ` · MCP: ${pipeline.mitre_connection}` : ""}
+                </span>
               </div>
               <div className="usage-strip">
                 <span>
-                  Hallazgos priorizados: {pipeline.reporting_output.report_metadata?.priority_findings_count ?? 0}
+                  Detectores top: {pipeline.classifier_output?.top_recommended_detector_ids?.length ?? 0}
                 </span>
                 <span>
-                  Acciones sugeridas: {pipeline.reporting_output.report_metadata?.recommended_actions_count ?? 0}
+                  Fuente MITRE (servidor): <strong>{pipeline.mitre_connection}</strong>
+                </span>
+                <span>
+                  Fuente MITRE (output): {pipeline.classifier_output?.mitre_source ?? "—"}
                 </span>
               </div>
-              <iframe
-                title={pipeline.reporting_output.report_title || "Informe de seguridad"}
-                srcDoc={reportHtml}
-                className="report-frame"
-              />
+              <div className="response-panel markdown-body">
+                <MarkdownAnswer
+                  key={pipeline.session_id ?? response?.session_id ?? "idle"}
+                  source={pipeline.classifier_answer?.raw_text}
+                  emptyFallback="La respuesta del clasificador aparecera aqui."
+                />
+              </div>
+              <div className="usage-strip">
+                <span>
+                  Tokens (Strands): analyzer {pipeline.analyzer_usage?.total_tokens ?? "—"} · classifier{" "}
+                  {pipeline.classifier_usage?.total_tokens ?? "—"}
+                  {pipeline.reporting_usage != null
+                    ? ` · reporting ${pipeline.reporting_usage?.total_tokens ?? "—"}`
+                    : ""}
+                </span>
+                <span>
+                  Llamadas a tools (analyzer): {pipeline.analyzer_usage?.tool_calls_count ?? 0}
+                </span>
+              </div>
             </section>
           ) : null}
         </div>
