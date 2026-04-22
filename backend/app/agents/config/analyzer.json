@@ -1,0 +1,21 @@
+{
+  "id": "analyzer",
+  "model_profile": "primary",
+  "temperature": 0.1,
+  "structured_output": "AnalyzerOutput",
+  "tools": ["analyzer_tools_auto"],
+  "hooks": [],
+  "system_prompt_path": "analyzer_system.md",
+  "langfuse": {
+    "span_name": "analyzer_bedrock",
+    "trace_name": "datasec_1_analyzer",
+    "generation_name": "strands_bedrock",
+    "tags": ["datasec", "agent:analyzer", "step:1"],
+    "metadata": {
+      "route": "/analyze/analyzer",
+      "mitre_mcp": "false",
+      "note": "Step1 analyzer; local tools only no MITRE MCP."
+    },
+    "record_bedrock_tool_results": true
+  }
+}

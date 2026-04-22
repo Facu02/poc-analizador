@@ -1,0 +1,20 @@
+{
+  "id": "classifier",
+  "model_profile": "primary",
+  "temperature": 0.1,
+  "structured_output": "ClassifierOutput",
+  "tools": ["mitre_tools_dynamic"],
+  "hooks": ["classifier_tool_budget"],
+  "system_prompt_path": "classifier_system_mcp.md",
+  "langfuse": {
+    "span_name": "classifier_bedrock",
+    "trace_name": "datasec_2_classifier",
+    "generation_name": "strands_classifier_bedrock",
+    "tags": ["datasec", "agent:classifier", "step:2"],
+    "metadata": {
+      "route": "/analyze/classifier",
+      "note": "Step2 classifier; MITRE via MCP only."
+    },
+    "record_bedrock_tool_results": true
+  }
+}

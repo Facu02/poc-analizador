@@ -1,0 +1,32 @@
+Metadata-Version: 2.4
+Name: datasec-poc-backend
+Version: 0.1.0
+Summary: FastAPI backend for a DataSec analysis POC
+Requires-Python: >=3.13
+Description-Content-Type: text/markdown
+Requires-Dist: fastapi>=0.115.0
+Requires-Dist: uvicorn[standard]>=0.30.0
+Requires-Dist: python-multipart>=0.0.9
+Requires-Dist: pydantic>=2.8.0
+Requires-Dist: pydantic-settings>=2.3.0
+Requires-Dist: pandas>=2.2.0
+Requires-Dist: prophet>=1.1.7
+Requires-Dist: strands-agents>=1.36.0
+Requires-Dist: boto3>=1.35.0
+Requires-Dist: python-dotenv>=1.0.1
+Requires-Dist: langfuse>=3.0.0
+Requires-Dist: chromadb>=0.5.23
+Requires-Dist: pypdf>=5.4.0
+Requires-Dist: sentence-transformers>=3.0.0
+
+# Backend
+
+La documentacion operativa del proyecto vive en el README raiz:
+
+- [README del proyecto](C:/Users/facun/Desktop/DataSec challenge/datasec-poc/README.md)
+
+Este backend expone la API FastAPI del pipeline:
+
+- `Analyzer`
+- `Classifier`
+- `Reporting`

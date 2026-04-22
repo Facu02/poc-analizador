@@ -1,0 +1,20 @@
+{
+  "id": "reporting",
+  "model_profile": "reporting",
+  "temperature": 0.2,
+  "structured_output": "ReportingOutput",
+  "tools": [],
+  "hooks": [],
+  "system_prompt_path": "reporting_system.md",
+  "langfuse": {
+    "span_name": "reporting_bedrock",
+    "trace_name": "datasec_3_reporting",
+    "generation_name": "strands_reporting_bedrock",
+    "tags": ["datasec", "agent:reporting", "step:3"],
+    "metadata": {
+      "route": "/analyze/report",
+      "note": "Step3 reporting; html report generation no streaming."
+    },
+    "record_bedrock_tool_results": false
+  }
+}
